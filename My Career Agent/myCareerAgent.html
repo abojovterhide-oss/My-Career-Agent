@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Career Agent</title>
+<link rel="stylesheet" href="myCareerAgent.css">
+</head>
+<body>
+<header>
+  <h1>My Career Agent</h1>
+  <p class="sub">Track jobs, spot scams, tailor your CV, prep for interviews. Your data stays in this browser.</p>
+</header>
+<nav>
+  <a href="#home">Home</a><a href="#jobs">Jobs</a><a href="#cv">CV tailor</a><a href="#prep">Interview prep</a>
+</nav>
+<main>
+
+<section data-view="home">
+  <div class="stats" id="stats"></div>
+  <div class="card" style="margin-top:12px"><h2>Follow-ups due</h2><div id="dueList"></div></div>
+  <div class="card"><h2>Today’s tip</h2><p id="tip" class="muted"></p></div>
+</section>
+
+<section data-view="jobs" hidden>
+  <div class="card">
+    <h2>Add a job</h2>
+    <label for="title">Job title</label><input id="title" placeholder="e.g. Nutrition Officer">
+    <label for="company">Company</label><input id="company" placeholder="e.g. Acme Foods">
+    <label for="desc">Job description (paste it for the scam check and CV match)</label>
+    <textarea id="desc"></textarea>
+    <label for="followup">Follow up on</label><input id="followup" type="date">
+    <button id="add">Add job</button>
+    <p class="muted" id="addMsg"></p>
+  </div>
+  <div class="card"><h2>Your jobs</h2><div id="list"></div></div>
+</section>
+
+<section data-view="cv" hidden>
+  <div class="card">
+    <h2>Tailor your CV</h2>
+    <label for="cvPick">Load a saved job (optional)</label>
+    <select id="cvPick"></select>
+    <label for="cvText">Your CV text (saved automatically)</label>
+    <textarea id="cvText" placeholder="Paste your CV here"></textarea>
+    <label for="jd">Job description</label>
+    <textarea id="jd" placeholder="Paste the job description"></textarea>
+    <button id="analyze">Analyze match</button>
+  </div>
+  <div class="card" id="cvOut" hidden></div>
+</section>
+
+<section data-view="prep" hidden>
+  <div class="card">
+    <h2>Interview prep</h2>
+    <label for="prepPick">Pick a saved job</label>
+    <select id="prepPick"></select>
+    <button id="prepGo">Build my prep sheet</button>
+  </div>
+  <div class="card" id="prepOut" hidden></div>
+</section>
+
+</main>
+<script src="myCareerAgent.js"></script>
+</body>
+</html>
